@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('todos', function (Blueprint $table) {
-            $table->id('primary_key');
+            $table->id();
             $table->string('title');
             $table->text('description');
             $table->string('state');
             $table->integer('priority');
-            $table->foreignkey('user_id')->references('id')->on('users');
+            $table->foreignId('user_id')->references('id')->on('users');
             $table->timestamps();
         });
     }
